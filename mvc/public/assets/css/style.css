@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    --ink: #414C45;
+    --primary: #4F6257;
+    --primary-hover: #3E4F45;
+    --mint: #748C82;
+    --paper: #F3F4E9;
+    --muted: #5f6e65;
+    --line: #d6dccf;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+/* SIDEBAR - Dark Green */
+#sidebar-wrapper {
+    background-color: var(--ink);
+    border-right: 1px solid rgba(0,0,0,0.05);
+}
+.sidebar-heading { color: var(--paper); }
+.list-group-item { color: #b0b8b4; }
+.list-group-item:hover { background: rgba(255,255,255,0.05); color: white; }
+.list-group-item.active { background: var(--paper); color: var(--ink); border-left: 4px solid var(--primary); }
+
+/* CONTENT & CARDS - Clean White */
+.clean-card, .glass-card {
+    background-color: var(--white) !important;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* INPUTS & SEARCH BARS - NO BLACK */
+.form-control, .form-select {
+    background-color: var(--white) !important;
+    border: 1px solid var(--line) !important;
+    color: var(--ink) !important;
+    padding: 10px 15px;
+}
+.form-control:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(79, 98, 87, 0.1);
+}
+.input-group-text {
+    background-color: #f8f9fa !important;
+    border: 1px solid var(--line) !important;
+    color: var(--muted);
+}
+
+/* MODALS - NO BLACK */
+.modal-content {
+    background-color: var(--white) !important;
+    color: var(--ink) !important;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+.modal-header { border-bottom: 1px solid var(--line); }
+.modal-footer { border-top: 1px solid var(--line); background-color: #fafbf8; }
+.btn-close { filter: none !important; } /* Make close button dark */
+
+/* TABLES - Clean */
+.table { color: var(--ink); }
+.table thead th {
+    background-color: var(--paper);
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    border-bottom: 2px solid var(--line);
+    padding: 12px;
+}
+.table tbody td {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 14px 12px;
+    vertical-align: middle;
+}
+
+/* BUTTONS */
+.btn-primary { background-color: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+/* Remove Bootstrap Dark Classes Override */
+.bg-dark { background-color: var(--white) !important; color: var(--ink) !important; }
+.text-light { color: var(--ink) !important; }

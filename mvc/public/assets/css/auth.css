@@ -1,0 +1,121 @@
+/* --- Keyframes for animations --- */
+@keyframes pan-background {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Base Body (common styles) --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- Dark Mode Body (with animation) --- */
+[data-bs-theme="dark"] body {
+  background: radial-gradient(circle at top left, #2a2a2a, #000 60%), 
+              radial-gradient(circle at bottom right, #00303d, #000 70%);
+  background-size: 200% 200%;
+  animation: pan-background 25s linear infinite;
+}
+
+/* --- Light Mode Body --- */
+[data-bs-theme="light"] body {
+  background-color: #f4f7f9;
+  background-image: radial-gradient(circle at top left, #ffffff, #eef4f8 80%);
+}
+
+/* --- Theme Toggler Button --- */
+#themeToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1050;
+  border-color: var(--bs-border-color-translucent);
+}
+
+/* --- Auth Container --- */
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+}
+
+/* --- Auth Card (base styles) --- */
+.auth-card {
+  background: var(--bs-tertiary-bg);
+  border-radius: 16px;
+  border: 1px solid var(--bs-border-color-translucent);
+  backdrop-filter: blur(12px);
+  padding: 35px;
+  animation: fade-in-up 0.6s 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Dark Mode Card (stronger shadow) --- */
+[data-bs-theme="dark"] .auth-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 
+              0 0 25px rgba(0, 255, 255, 0.05);
+}
+
+/* --- Auth Brand Block --- */
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.auth-brand .brand-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #0d6efd, #7c4dff);
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 8px 24px rgba(13, 110, 253, 0.35);
+}
+
+/* --- 🚨 THIS IS THE ALIGNMENT FIX 🚨 --- */
+.auth-brand h3 {
+  font-weight: 600;
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center; /* This explicitly centers the text */
+}
+
+/* --- Form element transitions --- */
+.auth-card h4 {
+  text-align: center;
+  font-weight: 600;
+  color: var(--bs-primary);
+  margin-bottom: 20px;
+}
+
+.form-control {
+  background-color: var(--bs-secondary-bg);
+  border-color: var(--bs-border-color);
+  color: var(--bs-body-color);
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+.form-control::placeholder {
+  color: var(--bs-secondary-color);
+}
+.form-control:focus {
+  background-color: var(--bs-body-bg);
+  border-color: #0d6efd;
+  color: var(--bs-body-color);
+  box-shadow: 0 0 15px rgba(13, 110, 253, 0.4);
+}
